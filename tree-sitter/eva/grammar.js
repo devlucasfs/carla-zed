@@ -14,7 +14,7 @@ module.exports = grammar({
 
     _value: $ => choice($.string, $.number, $.boolean, $.nil, $.list, $.map, $.call, $.identifier),
     list: $ => seq('[', optional(seq($._value, repeat(seq(',', $._value)), optional(','))), ']'),
-    map: $ => seq('{', repeat($.field), '}'),
+    map: $ => seq('{', repeat(seq($.field, optional(','))), '}'),
     call: $ => seq(field('function', $.identifier), $.arguments),
     arguments: $ => seq('(', optional(seq($._value, repeat(seq(',', $._value)), optional(','))), ')'),
 

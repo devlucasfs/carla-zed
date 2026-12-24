@@ -51,3 +51,22 @@ url: format("http://{}", ref(host))
             (identifier)
             (arguments
               (identifier))))))))
+
+==================
+Commas in a map
+==================
+x: { a: 1, b: ["c"], }
+---
+
+(source_file
+  (field
+    (identifier)
+    (map
+      (field
+        (identifier)
+        (number))
+      (field
+        (identifier)
+        (list
+          (string
+            (string_content)))))))
