@@ -1,0 +1,53 @@
+==================
+A section
+==================
+@server ' the server
+host: else(env("HOST"), "localhost")
+map: { [upper("a")]: 1 b: [ 1, -2.5 ] }
+url: format("http://{}", ref(host))
+---
+
+(source_file
+  (section
+    (identifier)
+    (comment)
+    (field
+      (identifier)
+      (call
+        (identifier)
+        (arguments
+          (call
+            (identifier)
+            (arguments
+              (string
+                (string_content))))
+          (string
+            (string_content)))))
+    (field
+      (identifier)
+      (map
+        (field
+          (computed_key
+            (call
+              (identifier)
+              (arguments
+                (string
+                  (string_content)))))
+          (number))
+        (field
+          (identifier)
+          (list
+            (number)
+            (number)))))
+    (field
+      (identifier)
+      (call
+        (identifier)
+        (arguments
+          (string
+            (string_content)
+            (placeholder))
+          (call
+            (identifier)
+            (arguments
+              (identifier))))))))

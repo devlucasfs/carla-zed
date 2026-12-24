@@ -1,0 +1,157 @@
+==================
+A function in an extension
+==================
+extend int { int add = fn(self, int n) { self.* + n } }
+---
+
+(source_file
+  (extension
+    (extended_type
+      (identifier))
+    (block
+      (identifier)
+      (function
+        (identifier)
+        (parameters
+          (self)
+          (identifier)
+          (identifier))
+        (block
+          (self)
+          (identifier))))))
+
+==================
+Comments and the decrement
+==================
+-- a line
+x--; -- after
+y = x -- a comment
+  + 1;
+f(); --glued
+---
+
+(source_file
+  (comment)
+  (postfix
+    (identifier)
+    (decrement))
+  (comment)
+  (identifier)
+  (identifier)
+  (comment)
+  (number)
+  (call
+    (identifier)
+    (arguments))
+  (comment))
+
+==================
+Names that are keywords only in a condition
+==================
+let eq := 1; let in := 2;
+@if SIZE eq 4 and not FAST { }
+---
+
+(source_file
+  (identifier)
+  (number)
+  (identifier)
+  (number)
+  (macro_condition
+    (identifier)
+    (condition_operator)
+    (number)
+    (condition_operator)
+    (condition_operator)
+    (identifier))
+  (block))
+
+==================
+Notes and formats
+==================
+using P = |int `id:"a"`|; io.printf("%:# %%\n", p);
+---
+
+(source_file
+  (type_alias
+    (identifier))
+  (identifier)
+  (note
+    (note_key)
+    (note_value))
+  (identifier)
+  (call
+    (identifier)
+    (arguments
+      (string
+        (placeholder)
+        (string_content)
+        (placeholder)
+        (escape))
+      (identifier))))
+
+==================
+A condition in Lua
+==================
+constexpr(runa: os == Linux and (arch ~= 'avr')) { }
+---
+
+(source_file
+  (compile_time
+    (condition
+      (identifier)
+      (identifier)
+      (condition_operator)
+      (group
+        (identifier)
+        (lua_string))))
+  (block))
+
+==================
+Registers
+==================
+reg[io, 0x25, 8, 0..3] = 0b101;
+---
+
+(source_file
+  (register
+    (location
+      (identifier)
+      (number)
+      (number)
+      (number)
+      (number)))
+  (number))
+
+==================
+Norn
+==================
+@define GETTER(name) { int get_ ## name = fn() { #name } }
+@for |k, v| in (|a, 1|) sep ", " { const $k := $v; }
+---
+
+(source_file
+  (macro
+    (identifier)
+    (parameters
+      (identifier)))
+  (block
+    (identifier)
+    (identifier)
+    (function
+      (identifier)
+      (parameters)
+      (block
+        (identifier))))
+  (macro_loop
+    (identifier)
+    (identifier)
+    (group
+      (identifier)
+      (number))
+    (string
+      (string_content)))
+  (block
+    (constant
+      (macro_variable))
+    (macro_variable)))

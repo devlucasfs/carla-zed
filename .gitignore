@@ -1,0 +1,5 @@
+/target/
+/extension.wasm
+# where Zed puts a copy of this repository to compile the grammars
+/grammars/
+*.wasm

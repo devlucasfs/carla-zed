@@ -1,0 +1,46 @@
+==================
+A project
+==================
+amends "{env:HOME}/.carla/Basic"
+override avr::arduino { // flags
+    dependencies { ld => package }
+    runner bin { when $os -eq "x" and $a -ne "y" { `as {file}` } die "{@}" "no" }
+}
+---
+
+(source_file
+  (amends
+    (string
+      (interpolation)
+      (string_content)))
+  (override
+    (path
+      (identifier)
+      (identifier))
+    (block
+      (comment)
+      (dependencies
+        (block
+          (dependency
+            (identifier)
+            (identifier))))
+      (runner
+        (identifier)
+        (block
+          (when
+            (condition
+              (variable)
+              (string
+                (string_content))
+              (variable)
+              (string
+                (string_content)))
+            (block
+              (command
+                (command_content)
+                (interpolation))))
+          (die
+            (string
+              (interpolation))
+            (string
+              (string_content))))))))

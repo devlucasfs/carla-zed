@@ -1,0 +1,78 @@
+; The last pattern that matches a node wins.
+
+(identifier) @variable
+
+; types: the ones of the language, and the names with a capital letter
+((identifier) @type
+  (#match? @type "^_*[A-Z][A-Z0-9]*[a-z][A-Za-z0-9_]*$|^[A-Z]$"))
+((identifier) @constant
+  (#match? @constant "^_*[A-Z][A-Z0-9_]+$"))
+((identifier) @type.builtin
+  (#match? @type.builtin "^(u?int(8|16|32|64|128|256|512|1024|2048)?|float(16|32|64|128|256|512|1024)?|half|double|[iu]?(byte|short|word|long)|char|bool|void|c_strz|string|heap_string|generic_ptr|fn_ref)$"))
+
+(call function: (identifier) @function)
+(call function: (identifier) @type.builtin
+  (#match? @type.builtin "^(string|heap_string)$"))
+(("::" . (identifier) @function))
+
+; declarations
+(function name: (_) @function)
+(constant name: (identifier) @constant)
+(namespace name: (_) @type)
+(type_alias name: (_) @type)
+(concept name: (_) @type)
+(symbol_alias name: (_) @function)
+(macro name: (_) @function)
+(type_parameters (identifier) @type)
+
+(parameters (identifier) @variable.parameter . ",")
+(parameters (identifier) @variable.parameter . ")")
+(parameters (identifier) @variable.parameter . ":")
+
+; keywords
+[
+  "as" "break" "case" "const" "constexpr" "concept" "continue" "default" "defer" "dyn" "else"
+  "export" "extend" "extern" "fn" "for" "if" "let" "mut" "namespace" "ns_using" "our" "repeat"
+  "return" "set_symbol!" "sizeof" "switch" "syscall!" "unfold" "using" "var" "where" "while"
+  "runa"
+] @keyword
+(self) @variable.special
+
+; `reg[io, 0x25, 8, ro]`
+["reg" "reg_ok"] @keyword
+(location . "[" . (identifier) @type.builtin)
+(location . "[" . "reg" @type.builtin)
+(location (identifier) @constant.builtin
+  (#match? @constant.builtin "^(ro|wo|rw)$"))
+
+; Norn
+(builtin) @function
+["@define" "@redef" "@undef" "@if" "@elseif" "@assert" "@for" "@zip" "in" "sep"] @preproc
+((builtin) @preproc
+  (#match? @preproc "^@(match|else|import|outside|pragma|embed|uncert|_start)$"))
+(macro_variable) @variable.special
+["##" "#" "$"] @punctuation.special
+(condition_operator) @keyword
+(condition (identifier) @property
+  (#match? @property "^(os|arch|larch|chip|libc|floats|wide|pretty)$"))
+
+; literals
+(number) @number
+(boolean) @boolean
+(nil) @constant.builtin
+(string) @string
+(lua_string) @string
+(escape) @string.escape
+(placeholder) @string.special
+(note) @attribute
+(note_value) @string
+(comment) @comment
+
+[
+  "<<=" ">>=" "..=" "..." ".." ":=" "->" "++" "+=" "-=" "*=" "/=" "%=" "&=" "|=" "^=" "~=" "=="
+  "!=" "<=" ">=" "<<" ">>" "&&" "||" ".*" "+" "-" "*" "/" "%" "&" "|" "^" "~" "!" "<" ">" "="
+] @operator
+(decrement) @operator
+
+["(" ")" "[" "]" "{" "}"] @punctuation.bracket
+["," ";" ":" "::" "."] @punctuation.delimiter

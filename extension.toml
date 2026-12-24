@@ -1,0 +1,30 @@
+id = "carla"
+name = "Carla"
+description = "The Carla language: syntax highlighting, errors, completion, hover, definitions, references and formatting. Also highlights its project files, Eva and Sake."
+version = "0.1.0"
+schema_version = 1
+authors = ["Lucas Silveira"]
+repository = "https://github.com/devlucasfs/carla-zed"
+
+[lib]
+kind = "Rust"
+version = "0.7.0"
+
+[language_servers.carla]
+name = "Carla"
+languages = ["Carla"]
+
+[grammars.carla]
+repository = "https://github.com/devlucasfs/carla-zed"
+rev = "REV"
+path = "tree-sitter/carla"
+
+[grammars.eva]
+repository = "https://github.com/devlucasfs/carla-zed"
+rev = "REV"
+path = "tree-sitter/eva"
+
+[grammars.sake]
+repository = "https://github.com/devlucasfs/carla-zed"
+rev = "REV"
+path = "tree-sitter/sake"

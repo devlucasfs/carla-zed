@@ -1,0 +1,4 @@
+{
+  "grammars": [{ "name": "eva", "scope": "source.eva", "path": "." }],
+  "metadata": { "version": "0.1.0", "license": "BSD-2-Clause", "description": "eva grammar for tree-sitter", "links": { "repository": "https://github.com/devlucasfs/carla-zed" } }
+}
