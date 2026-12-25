@@ -31,10 +31,10 @@
 
 ; keywords
 [
-  "as" "break" "case" "const" "constexpr" "concept" "continue" "default" "defer" "dyn" "else"
-  "export" "extend" "extern" "fn" "for" "if" "let" "mut" "namespace" "ns_using" "our" "repeat"
-  "return" "set_symbol!" "sizeof" "switch" "syscall!" "unfold" "using" "var" "where" "while"
-  "runa"
+  "as" "atomic!" "break" "case" "const" "constexpr" "concept" "continue" "default" "defer" "dyn"
+  "else" "export" "extend" "extern" "fn" "for" "if" "let" "mut" "namespace" "ns_using" "nopanic!"
+  "our" "panic!" "repeat" "return" "set_symbol!" "sizeof" "switch" "syscall!" "thread!" "unfold"
+  "using" "var" "volatile!" "where" "while" "runa"
 ] @keyword
 (self) @variable.special
 

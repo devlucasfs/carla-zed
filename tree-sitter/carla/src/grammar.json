@@ -132,6 +132,10 @@
         },
         {
           "type": "STRING",
+          "value": "atomic!"
+        },
+        {
+          "type": "STRING",
           "value": "break"
         },
         {
@@ -188,7 +192,15 @@
         },
         {
           "type": "STRING",
+          "value": "nopanic!"
+        },
+        {
+          "type": "STRING",
           "value": "our"
+        },
+        {
+          "type": "STRING",
+          "value": "panic!"
         },
         {
           "type": "STRING",
@@ -212,11 +224,19 @@
         },
         {
           "type": "STRING",
+          "value": "thread!"
+        },
+        {
+          "type": "STRING",
           "value": "unfold"
         },
         {
           "type": "STRING",
           "value": "var"
+        },
+        {
+          "type": "STRING",
+          "value": "volatile!"
         },
         {
           "type": "STRING",
@@ -552,6 +572,22 @@
               }
             },
             {
+              "type": "REPEAT",
+              "content": {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "volatile!"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "nopanic!"
+                  }
+                ]
+              }
+            },
+            {
               "type": "CHOICE",
               "members": [
                 {
@@ -590,6 +626,10 @@
               {
                 "type": "STRING",
                 "value": ","
+              },
+              {
+                "type": "STRING",
+                "value": ":"
               }
             ]
           }

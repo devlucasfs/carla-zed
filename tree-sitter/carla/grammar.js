@@ -6,9 +6,9 @@
  * in which the declarations are recognized. Errors are the job of `carla lsp`.
  */
 const KEYWORDS = [
-  'as', 'break', 'case', 'continue', 'default', 'defer', 'dyn', 'else', 'export', 'extern', 'fn',
-  'for', 'if', 'let', 'mut', 'our', 'repeat', 'return', 'sizeof', 'switch', 'syscall!', 'unfold',
-  'var', 'where', 'while',
+  'as', 'atomic!', 'break', 'case', 'continue', 'default', 'defer', 'dyn', 'else', 'export',
+  'extern', 'fn', 'for', 'if', 'let', 'mut', 'nopanic!', 'our', 'panic!', 'repeat', 'return',
+  'sizeof', 'switch', 'syscall!', 'thread!', 'unfold', 'var', 'volatile!', 'where', 'while',
 ];
 
 const OPERATORS = [
@@ -49,14 +49,15 @@ module.exports = grammar({
 
     _name: $ => choice($.identifier, $.macro_variable),
 
-    // `int name = fn<T>(int a) { ... }`: the type is in the tokens before it
+    // `int name = fn<T: Shape>(T a) volatile! nopanic! { ... }`: the type is in the tokens before it
     function: $ => prec.dynamic(1, prec.right(seq(
       field('name', $._name), '=', 'fn',
       optional($.type_parameters),
       field('parameters', alias($.group, $.parameters)),
+      repeat(choice('volatile!', 'nopanic!')),
       optional(field('body', $.block)),
     ))),
-    type_parameters: $ => seq('<', repeat(choice($.identifier, ',')), '>'),
+    type_parameters: $ => seq('<', repeat(choice($.identifier, ',', ':')), '>'),
 
     extension: $ => seq('extend', field('type', $.extended_type), field('body', $.block)),
     extended_type: $ => prec.right(repeat1($._token)),

@@ -1682,6 +1682,10 @@
     "named": false
   },
   {
+    "type": "atomic!",
+    "named": false
+  },
+  {
     "type": "break",
     "named": false
   },
@@ -1823,6 +1827,10 @@
     "named": false
   },
   {
+    "type": "nopanic!",
+    "named": false
+  },
+  {
     "type": "not",
     "named": false
   },
@@ -1852,6 +1860,10 @@
   },
   {
     "type": "our",
+    "named": false
+  },
+  {
+    "type": "panic!",
     "named": false
   },
   {
@@ -1907,6 +1919,10 @@
     "named": false
   },
   {
+    "type": "thread!",
+    "named": false
+  },
+  {
     "type": "true",
     "named": false
   },
@@ -1920,6 +1936,10 @@
   },
   {
     "type": "var",
+    "named": false
+  },
+  {
+    "type": "volatile!",
     "named": false
   },
   {

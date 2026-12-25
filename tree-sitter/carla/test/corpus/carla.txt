@@ -155,3 +155,51 @@ Norn
     (constant
       (macro_variable))
     (macro_variable)))
+
+==================
+Generics with concepts
+==================
+int both = fn<A: Shape, B>(A a, B b) { a }
+---
+
+(source_file
+  (identifier)
+  (function
+    (identifier)
+    (type_parameters
+      (identifier)
+      (identifier)
+      (identifier))
+    (parameters
+      (identifier)
+      (identifier)
+      (identifier)
+      (identifier))
+    (block
+      (identifier))))
+
+==================
+Volatile, panic and atomics
+==================
+int safe = fn(int* v) volatile! nopanic! { panic!("odd"); }
+volatile! { atomic! store(p, 1, .release); }
+---
+
+(source_file
+  (identifier)
+  (function
+    (identifier)
+    (parameters
+      (identifier)
+      (identifier))
+    (block
+      (group
+        (string
+          (string_content)))))
+  (block
+    (call
+      (identifier)
+      (arguments
+        (identifier)
+        (number)
+        (identifier)))))
