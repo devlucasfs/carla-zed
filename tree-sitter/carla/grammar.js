@@ -8,7 +8,7 @@
 const KEYWORDS = [
   'as', 'atomic!', 'break', 'case', 'continue', 'default', 'defer', 'dyn', 'else', 'export',
   'extern', 'fn', 'for', 'if', 'let', 'mut', 'nopanic!', 'our', 'panic!', 'repeat', 'return',
-  'sizeof', 'switch', 'syscall!', 'thread!', 'unfold', 'var', 'volatile!', 'where', 'while',
+  'sizeof', 'switch', 'syscall!', 'thread!', 'unfold', 'unsafe!', 'var', 'volatile!', 'where', 'while',
 ];
 
 const OPERATORS = [
@@ -49,12 +49,12 @@ module.exports = grammar({
 
     _name: $ => choice($.identifier, $.macro_variable),
 
-    // `int name = fn<T: Shape>(T a) volatile! nopanic! { ... }`: the type is in the tokens before it
+    // `int name = fn<T: Shape>(T a) volatile! nopanic! unsafe! { ... }`: the type is in the tokens before it
     function: $ => prec.dynamic(1, prec.right(seq(
       field('name', $._name), '=', 'fn',
       optional($.type_parameters),
       field('parameters', alias($.group, $.parameters)),
-      repeat(choice('volatile!', 'nopanic!')),
+      repeat(choice('volatile!', 'nopanic!', 'unsafe!')),
       optional(field('body', $.block)),
     ))),
     type_parameters: $ => seq('<', repeat(choice($.identifier, ',', ':')), '>'),

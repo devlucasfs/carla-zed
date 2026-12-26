@@ -1931,6 +1931,10 @@
     "named": false
   },
   {
+    "type": "unsafe!",
+    "named": false
+  },
+  {
     "type": "using",
     "named": false
   },

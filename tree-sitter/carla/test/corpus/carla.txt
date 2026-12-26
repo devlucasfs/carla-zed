@@ -203,3 +203,20 @@ volatile! { atomic! store(p, 1, .release); }
         (identifier)
         (number)
         (identifier)))))
+
+==================
+Unsafe names
+==================
+unsafe!;
+int quiet = fn(int n) nopanic! unsafe! { n }
+---
+
+(source_file
+  (identifier)
+  (function
+    (identifier)
+    (parameters
+      (identifier)
+      (identifier))
+    (block
+      (identifier))))

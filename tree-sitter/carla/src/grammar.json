@@ -232,6 +232,10 @@
         },
         {
           "type": "STRING",
+          "value": "unsafe!"
+        },
+        {
+          "type": "STRING",
           "value": "var"
         },
         {
@@ -583,6 +587,10 @@
                   {
                     "type": "STRING",
                     "value": "nopanic!"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "unsafe!"
                   }
                 ]
               }
