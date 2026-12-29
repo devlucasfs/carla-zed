@@ -220,3 +220,107 @@ int quiet = fn(int n) nopanic! unsafe! { n }
       (identifier))
     (block
       (identifier))))
+
+==================
+Inline assembly
+==================
+asm!("add {0}, {1}", inout(reg) x, in(rax) y, clobber(rdx));
+---
+
+(source_file
+  (assembly
+    (asm_arguments
+      (string
+        (string_content))
+      (call
+        (identifier)
+        (arguments))
+      (identifier)
+      (call
+        (identifier)
+        (arguments
+          (identifier)))
+      (identifier)
+      (call
+        (identifier)
+        (arguments
+          (identifier))))))
+
+==================
+Enums and registers with fields
+==================
+using Parity = enum[8] { none, even = 2 };
+using Status = reg[8] { 0: ready, 1..=2: ro mode { a, b } = .a, 6: w1c sent, 7: p Parity };
+using Usart = reg { 0x0: status Status, 0x8: list .[Channel; 4] step 0x10, };
+---
+
+(source_file
+  (type_alias
+    (identifier))
+  (enum_type
+    (list
+      (number))
+    (enum_names
+      (identifier)
+      (identifier)
+      (number)))
+  (type_alias
+    (identifier))
+  (register_type
+    (location
+      (number))
+    (fields
+      (register_field
+        (number)
+        (identifier))
+      (register_field
+        (number)
+        (number)
+        (identifier)
+        (enum_names
+          (identifier)
+          (identifier))
+        (identifier))
+      (register_field
+        (number)
+        (identifier))
+      (register_field
+        (number)
+        (identifier)
+        (identifier))))
+  (type_alias
+    (identifier))
+  (register_type
+    (fields
+      (register_field
+        (number)
+        (identifier)
+        (identifier))
+      (register_field
+        (number)
+        (identifier)
+        (list
+          (identifier)
+          (number))
+        (number)))))
+
+==================
+A register before a block
+==================
+if reg[io, 0x25, 8] { x = 1; }
+UCSR0C = { .., stop: .two };
+---
+
+(source_file
+  (register
+    (location
+      (identifier)
+      (number)
+      (number)))
+  (block
+    (identifier)
+    (number))
+  (identifier)
+  (block
+    (identifier)
+    (identifier)))

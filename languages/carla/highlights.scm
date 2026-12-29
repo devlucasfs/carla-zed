@@ -31,8 +31,8 @@
 
 ; keywords
 [
-  "as" "atomic!" "break" "case" "const" "constexpr" "concept" "continue" "default" "defer" "dyn"
-  "else" "export" "extend" "extern" "fn" "for" "if" "let" "mut" "namespace" "ns_using" "nopanic!"
+  "as" "asm!" "atomic!" "break" "case" "const" "constexpr" "concept" "continue" "default" "defer" "dyn"
+  "else" "enum" "export" "extend" "extern" "fn" "for" "if" "let" "mut" "namespace" "ns_using" "nopanic!"
   "our" "panic!" "repeat" "return" "set_symbol!" "sizeof" "switch" "syscall!" "thread!" "unfold"
   "unsafe!"
   "using" "var" "volatile!" "where" "while" "runa"
@@ -45,6 +45,26 @@
 (location . "[" . "reg" @type.builtin)
 (location (identifier) @constant.builtin
   (#match? @constant.builtin "^(ro|wo|rw)$"))
+
+; `reg[8] { 5: ro ready }` and `reg { 0x8: list .[T; 4] step 0x10 }`
+(register_type . "reg" . (location (number) @number))
+(register_field name: (_) @property)
+(register_field ["ro" "wo" "rw" "w1c"] @constant.builtin)
+(register_field "step" @keyword)
+
+; the names of an `enum`, and `.even` where there is no value before the `.`
+(enum_names name: (identifier) @constant)
+(["=" "==" "!=" "case" "return" "," ":" "&&" "||" "("] . "." . (identifier) @constant)
+("{" . "." . (identifier) @constant)
+(arguments "(" . "." . (identifier) @constant)
+(group "(" . "." . (identifier) @constant)
+(register_field "=" . "." . (identifier) @constant)
+
+; `asm!("...", in(reg) x, clobber(rdx))`
+(asm_arguments (call
+  function: (identifier) @keyword
+  arguments: (arguments ["reg" (identifier)] @type.builtin))
+  (#match? @keyword "^(in|out|inout|clobber)$"))
 
 ; Norn
 (builtin) @function

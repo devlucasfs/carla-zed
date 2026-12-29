@@ -25,7 +25,7 @@ module.exports = grammar({
   extras: $ => [/\s/, $.comment],
   word: $ => $.identifier,
 
-  conflicts: $ => [[$._token, $._name]],
+  conflicts: $ => [[$._token, $._name], [$.register, $.register_type]],
 
   rules: {
     source_file: $ => repeat($._item),
@@ -35,6 +35,7 @@ module.exports = grammar({
     _token: $ => choice(
       $.function, $.extension, $.namespace, $.type_alias, $.concept, $.constant, $.symbol_alias,
       $.macro, $.macro_condition, $.macro_loop, $.compile_time, $.register,
+      $.register_type, $.enum_type, $.assembly,
       $.call, $.group, $.list,
       $.string, $.note, $.number, $.boolean, $.nil, $.self,
       $.builtin, $.macro_variable, $.identifier,
@@ -123,6 +124,35 @@ module.exports = grammar({
 
     // `reg[io, 0x25, 8, 0..3]`
     register: $ => prec(1, seq(choice('reg', 'reg_ok'), alias($.list, $.location))),
+    // `reg[8] { 0: ready, 4..=5: ro mode { a, b } = .a }` and `reg { 0x0: status Status, 0x8: list .[T; 4] step 4 }`.
+    // Without a field inside it's what it looks like: `if reg[io, 0x25, 8] { ... }`
+    register_type: $ => prec.dynamic(2, prec(1, seq(
+      'reg', optional(alias($.list, $.location)),
+      field('body', alias($._fields, $.fields)),
+    ))),
+    _fields: $ => seq('{', $.register_field, repeat(seq(',', $.register_field)), optional(','), '}'),
+    register_field: $ => seq(
+      $.number, optional(seq(choice('..', '..='), $.number)), ':',
+      optional(field('access', choice('ro', 'wo', 'rw', 'w1c'))),
+      field('name', $._name),
+      repeat(choice(
+        $.identifier, $.macro_variable, $.number, $.boolean, $.list, $.group,
+        $.register_type, $.enum_type, alias($._enum_names, $.enum_names),
+        '.', '*', '=', '-', '::', 'as', 'step',
+      )),
+    ),
+
+    // `enum { none, even = 2 }`, `enum[16] { ... }`
+    enum_type: $ => prec.right(seq(
+      'enum', optional($.list), optional(field('body', alias($._enum_names, $.enum_names))),
+    )),
+    _enum_names: $ => seq('{', repeat(choice(
+      field('name', $._name), '=', $.number, ',', $.macro_loop, $.block, '##',
+    )), '}'),
+
+    // `asm!("add {0}, {1}", inout(reg) x, in(reg) y)`
+    assembly: $ => prec.right(seq('asm!', optional(alias($.group, $.asm_arguments)))),
+
     call: $ => prec(1, seq(field('function', $.identifier), field('arguments', alias($.group, $.arguments)))),
 
     // a value just before it: after `;` or `{`, `--` can only be a comment
