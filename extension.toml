@@ -16,15 +16,15 @@ languages = ["Carla"]
 
 [grammars.carla]
 repository = "https://github.com/devlucasfs/carla-zed"
-rev = "e7a043c92676fe0cd526e755bfcd834a3354221d"
+rev = "3a0fdbc31bf521ee6b6adcc1044cd1b9ee4ceb1d"
 path = "tree-sitter/carla"
 
 [grammars.eva]
 repository = "https://github.com/devlucasfs/carla-zed"
-rev = "e7a043c92676fe0cd526e755bfcd834a3354221d"
+rev = "3a0fdbc31bf521ee6b6adcc1044cd1b9ee4ceb1d"
 path = "tree-sitter/eva"
 
 [grammars.sake]
 repository = "https://github.com/devlucasfs/carla-zed"
-rev = "e7a043c92676fe0cd526e755bfcd834a3354221d"
+rev = "3a0fdbc31bf521ee6b6adcc1044cd1b9ee4ceb1d"
 path = "tree-sitter/sake"
