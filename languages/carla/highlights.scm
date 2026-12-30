@@ -31,13 +31,20 @@
 
 ; keywords
 [
-  "as" "asm!" "atomic!" "break" "case" "const" "constexpr" "concept" "continue" "default" "defer" "dyn"
+  "as" "asm!" "atomic!" "break" "case" "const" "constexpr" "concept" "continue" "default" "defer"
   "else" "enum" "export" "extend" "extern" "fn" "for" "if" "let" "mut" "namespace" "ns_using" "nopanic!"
-  "our" "panic!" "repeat" "return" "set_symbol!" "sizeof" "switch" "syscall!" "thread!" "unfold"
+  "panic!" "repeat" "return" "set_symbol!" "switch" "syscall!" "thread!" "unfold"
   "unsafe!"
   "using" "var" "volatile!" "where" "while" "runa"
 ] @keyword
 (self) @variable.special
+
+; names that are only keywords in one place: `our const X`, `our ..@import("lib")`, `sizeof(T)`, `[]dyn args`.
+; (`where` and `enum` are the business of the grammar)
+((identifier) @keyword . [(constant) (macro) (builtin)] (#eq? @keyword "our"))
+((identifier) @keyword . ".." . (builtin) (#eq? @keyword "our"))
+((list) . (identifier) @keyword (#eq? @keyword "dyn"))
+(call function: (identifier) @keyword (#eq? @keyword "sizeof"))
 
 ; `reg[io, 0x25, 8, ro]`
 ["reg" "reg_ok"] @keyword

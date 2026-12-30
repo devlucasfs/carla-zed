@@ -1,0 +1,12 @@
+[
+  {
+    "token_type": "type",
+    "token_modifiers": [
+      "defaultLibrary"
+    ],
+    "style": [
+      "type.builtin",
+      "type"
+    ]
+  }
+]

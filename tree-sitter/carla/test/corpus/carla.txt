@@ -324,3 +324,80 @@ UCSR0C = { .., stop: .two };
   (block
     (identifier)
     (identifier)))
+
+==================
+`where` is only a keyword in a concept and in a case
+==================
+concept Any = T where _;
+concept Solid = Shape + Named;
+void f = fn(int where) { let where := where + 1; where.x = where; g(where); }
+switch where { case 1, where: where case let where where where > 5: where default: 0 }
+---
+
+(source_file
+  (concept
+    (identifier)
+    (identifier))
+  (identifier)
+  (concept
+    (identifier)
+    (identifier))
+  (identifier)
+  (identifier)
+  (function
+    (identifier)
+    (parameters
+      (identifier)
+      (identifier))
+    (block
+      (identifier)
+      (identifier)
+      (number)
+      (identifier)
+      (identifier)
+      (identifier)
+      (call
+        (identifier)
+        (arguments
+          (identifier)))))
+  (identifier)
+  (block
+    (case
+      (number)
+      (identifier))
+    (identifier)
+    (case
+      (identifier))
+    (identifier)
+    (number)
+    (identifier)
+    (number)))
+
+==================
+`enum`, `our`, `dyn` and `sizeof` can be names
+==================
+let enum := 1; enum += our; let dyn := sizeof;
+using A = enum { a, b };
+using B = enum[16] { c };
+---
+
+(source_file
+  (identifier)
+  (number)
+  (identifier)
+  (identifier)
+  (identifier)
+  (identifier)
+  (type_alias
+    (identifier))
+  (enum_type
+    (enum_names
+      (identifier)
+      (identifier)))
+  (type_alias
+    (identifier))
+  (enum_type
+    (list
+      (number))
+    (enum_names
+      (identifier))))

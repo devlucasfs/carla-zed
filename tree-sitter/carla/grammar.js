@@ -5,10 +5,13 @@
  * doesn't try to be the one of the compiler: a file is a stream of tokens with balanced brackets,
  * in which the declarations are recognized. Errors are the job of `carla lsp`.
  */
+// The ones that no name can have. `where`, `our`, `dyn`, `sizeof` and `enum` are common names out of their
+// place, for the compiler too: `where` is a word of `concept` and `case`, `enum` needs its `{` or `[`, and
+// the others are found by what is around them, in `highlights.scm`.
 const KEYWORDS = [
-  'as', 'atomic!', 'break', 'case', 'continue', 'default', 'defer', 'dyn', 'else', 'export',
-  'extern', 'fn', 'for', 'if', 'let', 'mut', 'nopanic!', 'our', 'panic!', 'repeat', 'return',
-  'sizeof', 'switch', 'syscall!', 'thread!', 'unfold', 'unsafe!', 'var', 'volatile!', 'where', 'while',
+  'as', 'atomic!', 'break', 'continue', 'default', 'defer', 'else', 'export',
+  'extern', 'fn', 'for', 'if', 'let', 'mut', 'nopanic!', 'panic!', 'repeat', 'return',
+  'switch', 'syscall!', 'thread!', 'unfold', 'unsafe!', 'var', 'volatile!', 'while',
 ];
 
 const OPERATORS = [
@@ -35,10 +38,10 @@ module.exports = grammar({
     _token: $ => choice(
       $.function, $.extension, $.namespace, $.type_alias, $.concept, $.constant, $.symbol_alias,
       $.macro, $.macro_condition, $.macro_loop, $.compile_time, $.register,
-      $.register_type, $.enum_type, $.assembly,
+      $.register_type, $.enum_type, $.assembly, $.case,
       $.call, $.group, $.list,
       $.string, $.note, $.number, $.boolean, $.nil, $.self,
-      $.builtin, $.macro_variable, $.identifier,
+      $.builtin, $.macro_variable, $.identifier, alias('enum', $.identifier),
       ...KEYWORDS, ...OPERATORS, 'reg', $.postfix,
     ),
 
@@ -48,7 +51,7 @@ module.exports = grammar({
 
     // --------------------------------------------------------------------------- declarations
 
-    _name: $ => choice($.identifier, $.macro_variable),
+    _name: $ => choice($.identifier, $.macro_variable, alias('enum', $.identifier)),
 
     // `int name = fn<T: Shape>(T a) volatile! nopanic! unsafe! { ... }`: the type is in the tokens before it
     function: $ => prec.dynamic(1, prec.right(seq(
@@ -64,7 +67,11 @@ module.exports = grammar({
     extended_type: $ => prec.right(repeat1($._token)),
     namespace: $ => prec.right(seq('namespace', field('name', $._name), optional(field('body', $.block)))),
     type_alias: $ => prec.right(seq(choice('using', 'ns_using'), optional(field('name', $._name)))),
-    concept: $ => prec.right(seq('concept', optional(field('name', $._name)))),
+    // `concept Shape = T where (int) T.area();`: what comes after `where` is in the tokens after it
+    concept: $ => prec.right(seq('concept', optional(seq(
+      field('name', $._name),
+      optional(seq('=', optional(seq($._name, optional(seq('::', $._name)), optional('where'))))),
+    )))),
     constant: $ => prec.right(seq('const', optional(field('name', $._name)))),
     symbol_alias: $ => prec.right(seq('set_symbol!', optional(field('name', $._name)))),
 
@@ -143,12 +150,28 @@ module.exports = grammar({
     ),
 
     // `enum { none, even = 2 }`, `enum[16] { ... }`
-    enum_type: $ => prec.right(seq(
-      'enum', optional($.list), optional(field('body', alias($._enum_names, $.enum_names))),
+    enum_type: $ => prec.right(1, seq(
+      'enum', choice(
+        seq($.list, optional(field('body', alias($._enum_names, $.enum_names)))),
+        field('body', alias($._enum_names, $.enum_names)),
+      ),
     )),
     _enum_names: $ => seq('{', repeat(choice(
       field('name', $._name), '=', $.number, ',', $.macro_loop, $.block, '##',
     )), '}'),
+
+    // `case 1, 2:`, `case let code where code >= 500:`. The first word of a pattern is never the `where`
+    case: $ => prec.right(seq(
+      'case',
+      optional(seq($._pattern, repeat(seq(',', $._pattern)), optional('where'))),
+    )),
+    _pattern: $ => prec.right(choice(
+      seq('let', $._name),
+      repeat1(choice(
+        $.identifier, $.macro_variable, $.number, $.string, $.boolean, $.nil, $.self, $.builtin, $.call,
+        $.group, $.list, 'as', '..', '..=', '.', '::', '.*', '-', '+', '*', '/', '%', '&', '|', '^', '<<', '>>',
+      )),
+    )),
 
     // `asm!("add {0}, {1}", inout(reg) x, in(reg) y)`
     assembly: $ => prec.right(seq('asm!', optional(alias($.group, $.asm_arguments)))),
